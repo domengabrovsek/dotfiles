@@ -38,7 +38,7 @@ zsh_welcome() {
   # Running node here would load the lazy nvm wrapper and cost ~350ms, so read
   # the version prompt.zsh already cached.
   if [[ -n "$_cached_node_version" ]]; then
-    print -P "⬢  Node.js: %F{yellow}${_cached_node_version}%f"
+    print -P "●  Node.js: %F{yellow}${_cached_node_version}%f"
   fi
 
   # Show current directory

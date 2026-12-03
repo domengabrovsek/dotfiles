@@ -63,9 +63,9 @@ _update_node_version_cache() {
 function node_version() {
   if [[ -n "$_cached_node_version" ]]; then
     if [[ -n "$_cached_npm_version" ]]; then
-      echo " $(prompt_sep) %F{yellow}⬢ ${_cached_node_version} (${_cached_npm_version})%f"
+      echo " $(prompt_sep) %F{yellow}● ${_cached_node_version} (${_cached_npm_version})%f"
     else
-      echo " $(prompt_sep) %F{yellow}⬢ ${_cached_node_version}%f"
+      echo " $(prompt_sep) %F{yellow}● ${_cached_node_version}%f"
     fi
   fi
 }
@@ -94,7 +94,7 @@ _prompt_last_path="$PATH"
 function aws_profile() {
   local profile="${AWS_PROFILE:-$AWS_DEFAULT_PROFILE}"
   if [[ -n "$profile" ]]; then
-    echo " $(prompt_sep) %F{208}☁︎ $profile%f"
+    echo " $(prompt_sep) %F{208}◆ $profile%f"
   fi
 }
 
@@ -121,7 +121,7 @@ function gcp_profile() {
     # Same glyph as AWS, distinguished by colour: 208 is AWS orange, 33 is
     # Google blue. Two cloud segments read as one idea with two providers.
     local account="${_cached_gcp_account:+ (${_cached_gcp_account})}"
-    echo " $(prompt_sep) %F{33}☁︎ ${_cached_gcp_config}${account}%f"
+    echo " $(prompt_sep) %F{33}◆ ${_cached_gcp_config}${account}%f"
   fi
 }
 
@@ -169,7 +169,7 @@ function git_segment() {
   fi
 }
 
-# 💻 hostname · 📁 current · ±(branch) · ☁︎ aws · ☁︎ gcp · ⬢ node (npm) →
+# 💻 hostname · 📁 current · ±(branch) · ◆ aws · ◆ gcp · ● node (npm) →
 # Every section carries a glyph, so the eye can find one without reading any of
 # the others. Every segment past the directory supplies its own leading
 # separator, so a dot only ever appears between two segments that are present.

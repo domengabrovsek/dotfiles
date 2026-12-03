@@ -49,12 +49,12 @@ After install, open a new terminal or run `exec zsh`.
 ## Prompt
 
 ```
-💻 hostname · 📁 folder · ±(branch) · ☁︎ aws · ☁︎ gcp (account) · ⬢ node (npm) →
+💻 hostname · 📁 folder · ±(branch) · ◆ aws · ◆ gcp (account) · ● node (npm) →
 ```
 
 ```
-💻 server · 📁 repos · ⬢ v26.13.0 (11.20.0) →
-💻 domen-mbp · 📁 dotfiles · ±(main) · ☁︎ my-project (me@example.com) · ⬢ v26.13.0 (11.20.0) →
+💻 server · 📁 repos · ● v26.13.0 (11.20.0) →
+💻 domen-mbp · 📁 dotfiles · ±(main) · ◆ my-project (me@example.com) · ● v26.13.0 (11.20.0) →
 ```
 
 - **Glyphs.** Every section has one, so you can find a section without reading
@@ -72,7 +72,7 @@ After install, open a new terminal or run `exec zsh`.
 - **Cloud segments.** AWS shows `$AWS_PROFILE` (or `$AWS_DEFAULT_PROFILE`) in
   orange, only while one is set. GCP shows the active gcloud configuration and
   its account in blue, and hides itself while the configuration is named
-  `default`. Both use the `☁︎` glyph, so the colour tells them apart.
+  `default`. Both use the `◆` glyph, so the colour tells them apart.
 - **Node.** The Node version, with npm's in parentheses when found.
 
 ## Help
