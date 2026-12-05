@@ -43,7 +43,7 @@ identity, as described below.
 | Step | What | Why |
 |---|---|---|
 | 1 | Creates `~/.ssh` (mode 700) and `~/.ssh/id_personal` (ed25519, mode 600) if missing | ssh rejects a private key that other users can read |
-| 2 | Adds `Include <clone>/git/ssh.config` as the first line of `~/.ssh/config`, after a timestamped backup | ssh uses the first value it finds for each option, so the Include must come before any existing `Host` block |
+| 2 | Adds `Include <clone>/git/ssh.config` as the first line of `~/.ssh/config`, after a timestamped backup | ssh uses the first value it finds for each option, so the Include must come before any existing `Host` block. Its `Host *` block limits every connection to post-quantum key exchange |
 | 3 | Loads the key into the agent and the macOS keychain | `ssh.config` sets `UseKeychain`, so the key unlocks once per login |
 | 4 | Links `~/.gitconfig` to `gitconfig`, backing up a regular file first | Edits in the repo apply at once |
 | 5 | Prints the public key and the next commands | You register the key on GitHub by hand |
@@ -73,6 +73,9 @@ Host github.com
     IdentityFile ~/.ssh/id_personal
     IdentitiesOnly yes
     AddKeysToAgent yes
+
+Host *
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
 ```
 
 A re-run with the repo in the same place changes nothing, because every step
@@ -82,6 +85,24 @@ absolute path, so after moving the repo, run `install.sh` again. It points
 `~/.gitconfig` at the new path and adds a new Include line. Delete the line with
 the old path from `~/.ssh/config`; left in place, it points at a file that no
 longer exists. On Linux, run the `ln -sf` line again with the new path.
+
+## Post-quantum key exchange
+
+`ssh.config` allows only the hybrid post-quantum key exchanges
+`mlkem768x25519-sha256` and `sntrup761x25519-sha512` for every host. They
+protect recorded sessions from later decryption by a quantum computer. A server
+needs OpenSSH 9.0 or newer, or another SSH server that offers one of them;
+otherwise the connection fails with `no matching key exchange method found`.
+To accept the risk for one old server, add a block above the Include in
+`~/.ssh/config`:
+
+```
+Host old.example.com
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256
+```
+
+Check what a connection negotiates with
+`ssh -v <host> exit 2>&1 | grep 'kex: algorithm'`.
 
 ## Work identity
 
