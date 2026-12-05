@@ -75,7 +75,7 @@ Host github.com
     AddKeysToAgent yes
 
 Host *
-    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
 ```
 
 A re-run with the repo in the same place changes nothing, because every step
@@ -89,8 +89,9 @@ longer exists. On Linux, run the `ln -sf` line again with the new path.
 ## Post-quantum key exchange
 
 `ssh.config` allows only the hybrid post-quantum key exchanges
-`mlkem768x25519-sha256` and `sntrup761x25519-sha512` for every host. They
-protect recorded sessions from later decryption by a quantum computer. A server
+`mlkem768x25519-sha256` and `sntrup761x25519-sha512` for every host. OpenSSH
+before 9.9 names the second one `sntrup761x25519-sha512@openssh.com`, so the
+list carries that name too. They protect recorded sessions from later decryption by a quantum computer. A server
 needs OpenSSH 9.0 or newer, or another SSH server that offers one of them;
 otherwise the connection fails with `no matching key exchange method found`.
 To accept the risk for one old server, add a block above the Include in
@@ -98,7 +99,7 @@ To accept the risk for one old server, add a block above the Include in
 
 ```
 Host old.example.com
-    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256
 ```
 
 Check what a connection negotiates with
