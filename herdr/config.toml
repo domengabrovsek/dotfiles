@@ -7,20 +7,29 @@ sidebar_max_width = 60
 
 status_indicators = "dots"
 
-# Agent rows read $repo, $branch, and $wt from agent-config's hooks/herdr-pane-context.sh.
+# Agents are grouped by repo. agent-config's hooks/herdr-pane-context.sh sets $gap
+# and $heading on the first agent of each repo, so other agents skip those rows.
+# $pad lines up the agents. A state_icon here would not line up, so the state
+# shows as a colored word.
 # $focus comes from agent-config's session-focus mod: a Haiku label for the session.
-# The leading dot is state_icon, colored by agent state.
+# The same hook sets $title, the session title, while there is no label.
 [ui.sidebar.agents]
 row_gap = 0
 rows = [
+  ["$gap"],
+  [{ token = "$heading", fg = "#bd93f9", bold = true }],
   [
-    "state_icon",
-    { token = "$repo", fg = "#f8f8f2", bold = true },
-    { token = "machine", fg = "#bd93f9" },
+    "$pad",
+    "state_text",
+    { token = "machine", fg = "#8be9fd", rules = [{ equals = "Local", hide = true }] },
+    { token = "$focus", fg = "#f8f8f2" },
+    { token = "$title", fg = "#f8f8f2" },
   ],
-  ["state_text", { token = "$wt", fg = "#ffb86c" }, { token = "$branch", fg = "#8be9fd" }],
-  [{ token = "$focus", fg = "#f1fa8c" }],
 ]
+
+[ui.sidebar.spaces]
+row_gap = 0
+rows = [["state_icon", "workspace"]]
 
 [theme]
 name = "dracula"
