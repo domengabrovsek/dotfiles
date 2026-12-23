@@ -39,6 +39,10 @@ alias cr='code -r .'            # Reuse existing window
 alias cdiff='code --diff'       # VS Code diff viewer
 alias cext='code --list-extensions'  # List installed extensions
 
+# --- AI agents ---
+
+alias pil='pi --provider ollama --model qwen3.6:35b-a3b'
+
 # --- Functions ---
 
 # Show weather
@@ -87,6 +91,10 @@ _zhelp_register vscode <<'HELP'
 c. / cr       code . / code -r . (reuse window)
 cdiff         code --diff
 cext          code --list-extensions
+HELP
+
+_zhelp_register ai <<'HELP'
+pil           pi on the local Ollama model (qwen3.6:35b-a3b)
 HELP
 
 _zhelp_register net <<'HELP'
