@@ -19,7 +19,7 @@ INCLUDE_LINE="Include $SCRIPT_DIR/ssh.config"
 
 # key file -> commit email used as the key comment
 PERSONAL_KEY="$SSH_DIR/id_personal"
-PERSONAL_EMAIL="domen@domengabrovsek.com"
+PERSONAL_EMAIL="domen@gabrovsek.com"
 
 echo "Setting up git identities from: $SCRIPT_DIR"
 echo ""
