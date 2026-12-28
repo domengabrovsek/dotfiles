@@ -16,7 +16,7 @@ it, then clone over SSH. Run these top to bottom:
 
 # 2. Create the GitHub key. install.sh keeps it once it exists.
 #    ssh-keygen asks for a passphrase here; install.sh would create the key without one.
-ssh-keygen -t ed25519 -C "domen@domengabrovsek.com" -f ~/.ssh/id_personal
+ssh-keygen -t ed25519 -C "domen@gabrovsek.com" -f ~/.ssh/id_personal
 pbcopy < ~/.ssh/id_personal.pub
 ```
 
@@ -60,7 +60,7 @@ Include. Print the public key with `cat ~/.ssh/id_personal.pub`,
 then register and test it as in step 3 above.
 
 ```bash
-ssh-keygen -t ed25519 -C "domen@domengabrovsek.com" -f ~/.ssh/id_personal
+ssh-keygen -t ed25519 -C "domen@gabrovsek.com" -f ~/.ssh/id_personal
 ln -sf ~/dev/personal/dotfiles/git/gitconfig ~/.gitconfig
 ```
 
